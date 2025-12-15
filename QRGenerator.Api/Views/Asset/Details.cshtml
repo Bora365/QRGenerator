@@ -1,0 +1,312 @@
+@model QRGenerator.Api.Models.BaseAsset
+@{
+    ViewData["Title"] = "Varlık Detayı";
+    string GetInitials(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return "NA";
+        var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 1) return parts[0].Substring(0, Math.Min(2, parts[0].Length)).ToUpper();
+        return (parts[0][0].ToString() + parts[^1][0].ToString()).ToUpper();
+    }
+}
+
+<style>
+    .page-wrapper {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1rem;
+    }
+
+    .info-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        border: 1px solid #eef0f3;
+    }
+
+    .info-card h4 {
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 1.25rem;
+    }
+
+    .info-row {
+        margin-bottom: 0.85rem;
+    }
+
+    .info-label {
+        font-size: 0.9rem;
+        color: #6b7280;
+        margin-bottom: 0.3rem;
+    }
+
+    .info-input {
+        width: 100%;
+        border: 1px solid #e5e7eb;
+        background: #f9fafb;
+        border-radius: 10px;
+        padding: 0.65rem 0.8rem;
+        color: #111827;
+        font-weight: 600;
+    }
+
+    .badge-status {
+        display: inline-block;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    .badge-active { background: #e8f7ee; color: #16a34a; }
+    .badge-inactive { background: #e5e7eb; color: #374151; }
+    .badge-maintenance { background: #fff7e6; color: #d97706; }
+    .badge-retired { background: #fee2e2; color: #dc2626; }
+
+    .avatar-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem 1.25rem;
+    }
+
+    .section-divider {
+        height: 1px;
+        background: #f0f2f5;
+        margin: 1.25rem 0;
+    }
+
+    .link-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .btn-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        color: #4f46e5;
+    }
+
+    @@media (max-width: 768px) {
+        .page-wrapper {
+            padding: 0.75rem;
+        }
+        .info-card {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        .info-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.85rem;
+        }
+        .info-label { 
+            font-size: 0.85rem; 
+            margin-bottom: 0.25rem;
+        }
+        .info-input { 
+            padding: 0.55rem 0.7rem; 
+            font-size: 0.95rem; 
+        }
+        .grid-2 { 
+            grid-template-columns: 1fr !important; 
+            gap: 0.85rem; 
+        }
+        .link-row {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .btn-link {
+            width: 100%;
+            justify-content: center;
+            padding: 0.65rem 1rem;
+        }
+        .avatar-box {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+    }
+</style>
+
+<div class="page-wrapper">
+    <!-- Kart 1: Genel Bilgiler -->
+    <div class="info-card">
+        <h4>Pozisyon / Varlık Bilgileri</h4>
+        <div class="grid-2">
+            <div class="info-row">
+                <div class="info-label">Varlık Adı</div>
+                <div class="info-input">@Model.Name</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Durum</div>
+                <div class="info-input">
+                    @switch (Model.Status)
+                    {
+                        case AssetStatus.Active:
+                            <span class="badge-status badge-active">Aktif</span>
+                            break;
+                        case AssetStatus.Inactive:
+                            <span class="badge-status badge-inactive">Pasif</span>
+                            break;
+                        case AssetStatus.Maintenance:
+                            <span class="badge-status badge-maintenance">Bakımda</span>
+                            break;
+                        case AssetStatus.Retired:
+                            <span class="badge-status badge-retired">Emekli</span>
+                            break;
+                    }
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Açıklama</div>
+                <div class="info-input">@Model.Description</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Atanan Kişi</div>
+                <div class="info-input avatar-box">
+                    <span class="avatar">@GetInitials(Model.AssignedPerson)</span>
+                    <span>@Model.AssignedPerson</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Atama Tarihi</div>
+                <div class="info-input">@Model.AssignedDate.ToString("dd.MM.yyyy")</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Varlık Tipi</div>
+                <div class="info-input">
+                    @if (Model is ITAsset)
+                    {
+                        <span><i class="bi bi-laptop"></i> IT Ekipmanı</span>
+                    }
+                    else if (Model is VehicleAsset)
+                    {
+                        <span><i class="bi bi-car-front"></i> Araç</span>
+                    }
+                    else if (Model is MobileAsset)
+                    {
+                        <span><i class="bi bi-phone"></i> Mobil Cihaz</span>
+                    }
+                    else if (Model is FacilityAsset)
+                    {
+                        <span><i class="bi bi-building"></i> Tesis</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="link-row">
+            <a href="@Url.Action("Index", "Asset")" class="btn-link">
+                <i class="bi bi-arrow-left-circle"></i> Galeriye Dön
+            </a>
+        </div>
+    </div>
+
+    <!-- Kart 2: Tip Bazlı Bilgiler -->
+    <div class="info-card">
+        <h4>Detay Bilgiler</h4>
+        <div class="grid-2">
+            @if (Model is VehicleAsset vehicle)
+            {
+                <div class="info-row">
+                    <div class="info-label">Plaka</div>
+                    <div class="info-input">@vehicle.PlateNumber</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Kilometre</div>
+                    <div class="info-input">@vehicle.CurrentKm.ToString("N0") km</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Yakıt Durumu</div>
+                    <div class="info-input">@vehicle.FuelStatus</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Sigorta Tarihi</div>
+                    <div class="info-input">@vehicle.InsuranceDate.ToString("dd.MM.yyyy")</div>
+                </div>
+            }
+            else if (Model is ITAsset it)
+            {
+                <div class="info-row">
+                    <div class="info-label">MAC Adresi</div>
+                    <div class="info-input">@it.MacAddress</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Seri Numarası</div>
+                    <div class="info-input">@it.SerialNumber</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">RAM Kapasitesi</div>
+                    <div class="info-input">@it.RamCapacity</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Çanta</div>
+                    <div class="info-input">@(it.HasBag ? "Var" : "Yok")</div>
+                </div>
+            }
+            else if (Model is MobileAsset mobile)
+            {
+                <div class="info-row">
+                    <div class="info-label">Telefon Numarası</div>
+                    <div class="info-input">@mobile.PhoneNumber</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">IMEI</div>
+                    <div class="info-input">@mobile.ImeiNumber</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Data Limiti</div>
+                    <div class="info-input">@mobile.DataLimit</div>
+                </div>
+            }
+            else if (Model is FacilityAsset facility)
+            {
+                <div class="info-row">
+                    <div class="info-label">Boyut</div>
+                    <div class="info-input">@facility.Size</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Bitiş Tarihi</div>
+                    <div class="info-input">@facility.ExpirationDate.ToString("dd.MM.yyyy")</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Bakım Periyodu (Ay)</div>
+                    <div class="info-input">@facility.MaintenancePeriod</div>
+                </div>
+            }
+            else
+            {
+                <div class="info-row">
+                    <div class="info-label">Bilgi</div>
+                    <div class="info-input">Bu varlık tipi için detay bulunamadı.</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Kod Görüntüleyici</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .qr-code {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .qr-code img {
+            max-width: 100%;
+            height: auto;
+            border: 5px solid #667eea;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .info h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .info pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            text-align: left;
+        }
+        .url-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #4285f4;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .url-link:hover {
+            background: #357ae8;
+        }
+        .operation-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> QR Kod</h1>
+        <p>Oluşturulan QR kod görseli</p>
+        <div class="qr-code">
+            <img src="data:image/png;base64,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" alt="QR Code">
+        </div>
+        <div class="info">
+            <h2> QR Kod İçeriği</h2>
+            <pre>{"test":"test123","url":"https://www.google.com","firstName":"Ahmet","lastName":"Yilmaz","company":"ABC Teknoloji A.S.","operation":0}</pre>
+            <div class="operation-badge">Operation: InventoryReturn</div>
+            <a href="https://www.google.com" target="_blank" class="url-link"> Google.com'a Git</a>
+        </div>
+    </div>
+</body>
+</html>

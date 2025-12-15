@@ -1,0 +1,200 @@
+@{
+    ViewData["Title"] = "Yeni Varlık Ekle";
+    var assetTypes = ViewBag.AssetTypes as dynamic[];
+}
+
+<div class="card shadow-lg">
+    <div class="card-header bg-white">
+        <h3 class="mb-0"><i class="bi bi-plus-circle"></i> Yeni Varlık Ekle</h3>
+    </div>
+    <div class="card-body">
+        <!-- Asset Type Selector Tabs -->
+        <ul class="nav nav-pills mb-4" id="assetTypeTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="it-tab" data-bs-toggle="pill" data-bs-target="#it" type="button" role="tab">
+                    <i class="bi bi-laptop"></i> 💻 IT Ekipmanı
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="vehicle-tab" data-bs-toggle="pill" data-bs-target="#vehicle" type="button" role="tab">
+                    <i class="bi bi-car-front"></i> 🚗 Araç
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="mobile-tab" data-bs-toggle="pill" data-bs-target="#mobile" type="button" role="tab">
+                    <i class="bi bi-phone"></i> 📱 Mobil Cihaz
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="facility-tab" data-bs-toggle="pill" data-bs-target="#facility" type="button" role="tab">
+                    <i class="bi bi-building"></i> 🦺 Tesis
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="assetTypeTabContent">
+            <!-- IT Asset Form -->
+            <div class="tab-pane fade show active" id="it" role="tabpanel">
+                <form asp-action="CreateIT" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ad *</label>
+                            <input type="text" class="form-control" name="Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Açıklama</label>
+                            <input type="text" class="form-control" name="Description">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Atanan Kişi *</label>
+                            <input type="text" class="form-control" name="AssignedPerson" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">MAC Adresi *</label>
+                            <input type="text" class="form-control" name="MacAddress" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Seri Numarası *</label>
+                            <input type="text" class="form-control" name="SerialNumber" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">RAM Kapasitesi *</label>
+                            <input type="text" class="form-control" name="RamCapacity" placeholder="16 GB" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check mt-4">
+                                <input type="checkbox" class="form-check-input" name="HasBag" value="true">
+                                <label class="form-check-label">Çanta Var mı?</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Kaydet</button>
+                </form>
+            </div>
+
+            <!-- Vehicle Asset Form -->
+            <div class="tab-pane fade" id="vehicle" role="tabpanel">
+                <form asp-action="CreateVehicle" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ad *</label>
+                            <input type="text" class="form-control" name="Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Açıklama</label>
+                            <input type="text" class="form-control" name="Description">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Atanan Kişi *</label>
+                            <input type="text" class="form-control" name="AssignedPerson" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Plaka Numarası *</label>
+                            <input type="text" class="form-control" name="PlateNumber" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mevcut KM *</label>
+                            <input type="number" class="form-control" name="CurrentKm" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Yakıt Durumu *</label>
+                            <select class="form-select" name="FuelStatus" required>
+                                <option value="Full">Full</option>
+                                <option value="Half">Yarım</option>
+                                <option value="Low">Düşük</option>
+                                <option value="Empty">Boş</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Sigorta Tarihi *</label>
+                            <input type="date" class="form-control" name="InsuranceDate" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Kaydet</button>
+                </form>
+            </div>
+
+            <!-- Mobile Asset Form -->
+            <div class="tab-pane fade" id="mobile" role="tabpanel">
+                <form asp-action="CreateMobile" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ad *</label>
+                            <input type="text" class="form-control" name="Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Açıklama</label>
+                            <input type="text" class="form-control" name="Description">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Atanan Kişi *</label>
+                            <input type="text" class="form-control" name="AssignedPerson" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Telefon Numarası *</label>
+                            <input type="text" class="form-control" name="PhoneNumber" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">IMEI Numarası *</label>
+                            <input type="text" class="form-control" name="ImeiNumber" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Data Limiti *</label>
+                            <input type="text" class="form-control" name="DataLimit" placeholder="50 GB" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-info"><i class="bi bi-save"></i> Kaydet</button>
+                </form>
+            </div>
+
+            <!-- Facility Asset Form -->
+            <div class="tab-pane fade" id="facility" role="tabpanel">
+                <form asp-action="CreateFacility" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ad *</label>
+                            <input type="text" class="form-control" name="Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Açıklama</label>
+                            <input type="text" class="form-control" name="Description">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Atanan Kişi *</label>
+                            <input type="text" class="form-control" name="AssignedPerson" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Boyut *</label>
+                            <input type="text" class="form-control" name="Size" placeholder="5000 m²" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bitiş Tarihi *</label>
+                            <input type="date" class="form-control" name="ExpirationDate" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bakım Periyodu (Ay) *</label>
+                            <input type="number" class="form-control" name="MaintenancePeriod" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning"><i class="bi bi-save"></i> Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Tab değiştiğinde form temizleme (opsiyonel)
+        document.querySelectorAll('[data-bs-toggle="pill"]').forEach(tab => {
+            tab.addEventListener('shown.bs.tab', function (e) {
+                // Form reset işlemi buraya eklenebilir
+            });
+        });
+    </script>
+}
+

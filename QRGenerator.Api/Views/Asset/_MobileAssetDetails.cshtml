@@ -1,0 +1,249 @@
+@model QRGenerator.Api.Models.MobileAsset
+
+<style>
+    .mobile-detail-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .mobile-hero-section {
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+        border-radius: 2rem;
+        padding: 3rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 60px rgba(0, 198, 255, 0.3);
+    }
+
+    .mobile-hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .mobile-hero-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+    }
+
+    .mobile-phone-display {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 2rem;
+        padding: 3rem;
+        text-align: center;
+        margin: 2rem 0;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .mobile-phone-icon {
+        font-size: 5rem;
+        margin-bottom: 1.5rem;
+        opacity: 0.9;
+    }
+
+    .mobile-phone-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 0.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .mobile-signal-display {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .mobile-signal-bar {
+        width: 12px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 0.25rem 0.25rem 0 0;
+    }
+
+    .mobile-signal-bar:nth-child(1) { height: 20px; }
+    .mobile-signal-bar:nth-child(2) { height: 30px; }
+    .mobile-signal-bar:nth-child(3) { height: 40px; }
+    .mobile-signal-bar:nth-child(4) { height: 50px; background: white; }
+    .mobile-signal-bar:nth-child(5) { height: 60px; background: white; }
+
+    .mobile-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .mobile-info-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .mobile-info-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .mobile-info-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+    }
+
+    .mobile-info-label {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.8;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .mobile-info-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-family: 'Courier New', monospace;
+    }
+
+    .mobile-details-section {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        margin-top: 2rem;
+    }
+
+    .mobile-details-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1f3a;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .mobile-details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .mobile-detail-item {
+        padding: 2rem;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 1.25rem;
+        border-left: 4px solid #00c6ff;
+    }
+
+    .mobile-detail-label {
+        font-size: 0.875rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .mobile-detail-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a1f3a;
+    }
+
+    .mobile-data-limit-display {
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+</style>
+
+<div class="mobile-detail-container">
+    <!-- Hero Section -->
+    <div class="mobile-hero-section">
+        <div class="mobile-hero-title">
+            <i class="bi bi-phone"></i>
+            <span>@Model.Name</span>
+        </div>
+        <div class="mobile-hero-subtitle">@Model.Description</div>
+        
+        <!-- Phone Display -->
+        <div class="mobile-phone-display">
+            <div class="mobile-phone-icon"><i class="bi bi-phone"></i></div>
+            <div class="mobile-phone-number">@Model.PhoneNumber</div>
+            <div class="mobile-signal-display">
+                <div class="mobile-signal-bar"></div>
+                <div class="mobile-signal-bar"></div>
+                <div class="mobile-signal-bar"></div>
+                <div class="mobile-signal-bar"></div>
+                <div class="mobile-signal-bar"></div>
+            </div>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="mobile-info-grid">
+            <div class="mobile-info-card">
+                <div class="mobile-info-icon"><i class="bi bi-wifi"></i></div>
+                <div class="mobile-info-label">Data Limiti</div>
+                <div class="mobile-data-limit-display">@Model.DataLimit</div>
+            </div>
+            
+            <div class="mobile-info-card">
+                <div class="mobile-info-icon"><i class="bi bi-sim"></i></div>
+                <div class="mobile-info-label">IMEI Numarası</div>
+                <div class="mobile-info-value">@Model.ImeiNumber</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="mobile-details-section">
+        <div class="mobile-details-title">
+            <i class="bi bi-info-circle"></i>
+            <span>Cihaz Bilgileri</span>
+        </div>
+        
+        <div class="mobile-details-grid">
+            <div class="mobile-detail-item">
+                <div class="mobile-detail-label">Zimmetli Kişi</div>
+                <div class="mobile-detail-value">@Model.AssignedPerson</div>
+            </div>
+            
+            <div class="mobile-detail-item">
+                <div class="mobile-detail-label">Atama Tarihi</div>
+                <div class="mobile-detail-value">@Model.AssignedDate.ToString("dd.MM.yyyy")</div>
+            </div>
+            
+            <div class="mobile-detail-item">
+                <div class="mobile-detail-label">Durum</div>
+                <div class="mobile-detail-value">
+                    @switch (Model.Status)
+                    {
+                        case AssetStatus.Active: <span style="color: #00c6ff;">Aktif</span>; break;
+                        case AssetStatus.Inactive: <span style="color: #666;">Pasif</span>; break;
+                        case AssetStatus.Maintenance: <span style="color: #ffc107;">Bakımda</span>; break;
+                        case AssetStatus.Retired: <span style="color: #dc3545;">Emekli</span>; break;
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

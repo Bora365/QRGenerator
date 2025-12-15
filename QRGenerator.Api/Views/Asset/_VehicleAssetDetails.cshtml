@@ -1,0 +1,239 @@
+@model QRGenerator.Api.Models.VehicleAsset
+
+<style>
+    .vehicle-detail-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .vehicle-hero-section {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        border-radius: 2rem;
+        padding: 3rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 60px rgba(17, 153, 142, 0.3);
+    }
+
+    .vehicle-hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .vehicle-hero-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+    }
+
+    .vehicle-plate-section {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        text-align: center;
+        margin: 2rem 0;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .vehicle-plate-label {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+
+    .vehicle-plate-number {
+        font-family: 'Courier New', monospace;
+        font-size: 3.5rem;
+        font-weight: 900;
+        letter-spacing: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .vehicle-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .vehicle-stat-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .vehicle-stat-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .vehicle-stat-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .vehicle-stat-label {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .vehicle-stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .vehicle-details-section {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        margin-top: 2rem;
+    }
+
+    .vehicle-details-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1f3a;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .vehicle-details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+
+    .vehicle-detail-item {
+        padding: 2rem;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 1.25rem;
+        border-left: 4px solid #11998e;
+    }
+
+    .vehicle-detail-label {
+        font-size: 0.875rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .vehicle-detail-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1a1f3a;
+    }
+
+    .vehicle-fuel-gauge {
+        margin-top: 1rem;
+        height: 16px;
+        background: #e0e0e0;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+    .vehicle-fuel-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+        border-radius: 1rem;
+        transition: width 0.5s ease;
+    }
+
+</style>
+
+<div class="vehicle-detail-container">
+    <!-- Hero Section -->
+    <div class="vehicle-hero-section">
+        <div class="vehicle-hero-title">
+            <i class="bi bi-car-front"></i>
+            <span>@Model.Name</span>
+        </div>
+        <div class="vehicle-hero-subtitle">@Model.Description</div>
+        
+        <!-- Plate Number -->
+        <div class="vehicle-plate-section">
+            <div class="vehicle-plate-label">Plaka Numarası</div>
+            <div class="vehicle-plate-number">@Model.PlateNumber</div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="vehicle-stats-grid">
+            <div class="vehicle-stat-card">
+                <div class="vehicle-stat-icon"><i class="bi bi-speedometer2"></i></div>
+                <div class="vehicle-stat-label">Kilometre</div>
+                <div class="vehicle-stat-value">@Model.CurrentKm.ToString("N0")</div>
+                <small style="opacity: 0.8;">km</small>
+            </div>
+            
+            <div class="vehicle-stat-card">
+                <div class="vehicle-stat-icon"><i class="bi bi-fuel-pump"></i></div>
+                <div class="vehicle-stat-label">Yakıt Durumu</div>
+                <div class="vehicle-stat-value">@Model.FuelStatus</div>
+                <div class="vehicle-fuel-gauge">
+                    <div class="vehicle-fuel-bar" style="width: @(Model.FuelStatus == "Full" ? "100" : Model.FuelStatus == "Half" ? "50" : Model.FuelStatus == "Low" ? "25" : "0")%"></div>
+                </div>
+            </div>
+            
+            <div class="vehicle-stat-card">
+                <div class="vehicle-stat-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="vehicle-stat-label">Sigorta Tarihi</div>
+                <div class="vehicle-stat-value" style="font-size: 1.5rem;">@Model.InsuranceDate.ToString("dd.MM.yyyy")</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="vehicle-details-section">
+        <div class="vehicle-details-title">
+            <i class="bi bi-info-circle"></i>
+            <span>Araç Bilgileri</span>
+        </div>
+        
+        <div class="vehicle-details-grid">
+            <div class="vehicle-detail-item">
+                <div class="vehicle-detail-label">Zimmetli Kişi</div>
+                <div class="vehicle-detail-value">@Model.AssignedPerson</div>
+            </div>
+            
+            <div class="vehicle-detail-item">
+                <div class="vehicle-detail-label">Atama Tarihi</div>
+                <div class="vehicle-detail-value">@Model.AssignedDate.ToString("dd.MM.yyyy")</div>
+            </div>
+            
+            <div class="vehicle-detail-item">
+                <div class="vehicle-detail-label">Durum</div>
+                <div class="vehicle-detail-value">
+                    @switch (Model.Status)
+                    {
+                        case AssetStatus.Active: <span style="color: #11998e;">Aktif</span>; break;
+                        case AssetStatus.Inactive: <span style="color: #666;">Pasif</span>; break;
+                        case AssetStatus.Maintenance: <span style="color: #ffc107;">Bakımda</span>; break;
+                        case AssetStatus.Retired: <span style="color: #dc3545;">Emekli</span>; break;
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

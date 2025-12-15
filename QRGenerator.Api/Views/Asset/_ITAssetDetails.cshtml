@@ -1,0 +1,221 @@
+@model QRGenerator.Api.Models.ITAsset
+
+<style>
+    .it-detail-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .it-hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 2rem;
+        padding: 3rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+    }
+
+    .it-hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .it-hero-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+    }
+
+    .it-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .it-info-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 1.25rem;
+        padding: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .it-info-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .it-info-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+    }
+
+    .it-info-label {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.8;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .it-info-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .it-specs-section {
+        background: white;
+        border-radius: 2rem;
+        padding: 3rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        margin-top: 2rem;
+    }
+
+    .it-specs-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1f3a;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .it-specs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .it-spec-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        background: #f8f9fa;
+        border-radius: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .it-spec-item:hover {
+        background: #e9ecef;
+        transform: translateX(8px);
+    }
+
+    .it-spec-icon {
+        font-size: 2.5rem;
+        color: #667eea;
+        flex-shrink: 0;
+    }
+
+    .it-spec-content {
+        flex: 1;
+    }
+
+    .it-spec-label {
+        font-size: 0.875rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .it-spec-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1a1f3a;
+        font-family: 'Courier New', monospace;
+    }
+
+</style>
+
+<div class="it-detail-container">
+    <!-- Hero Section -->
+    <div class="it-hero-section">
+        <div class="it-hero-title">
+            <i class="bi bi-laptop"></i>
+            <span>@Model.Name</span>
+        </div>
+        <div class="it-hero-subtitle">@Model.Description</div>
+        
+        <div class="it-info-grid">
+            <div class="it-info-card">
+                <div class="it-info-icon"><i class="bi bi-person-circle"></i></div>
+                <div class="it-info-label">Zimmetli Kişi</div>
+                <div class="it-info-value">@Model.AssignedPerson</div>
+            </div>
+            <div class="it-info-card">
+                <div class="it-info-icon"><i class="bi bi-calendar-check"></i></div>
+                <div class="it-info-label">Atama Tarihi</div>
+                <div class="it-info-value">@Model.AssignedDate.ToString("dd.MM.yyyy")</div>
+            </div>
+            <div class="it-info-card">
+                <div class="it-info-icon"><i class="bi bi-check-circle"></i></div>
+                <div class="it-info-label">Durum</div>
+                <div class="it-info-value">
+                    @switch (Model.Status)
+                    {
+                        case AssetStatus.Active: <span>Aktif</span>; break;
+                        case AssetStatus.Inactive: <span>Pasif</span>; break;
+                        case AssetStatus.Maintenance: <span>Bakımda</span>; break;
+                        case AssetStatus.Retired: <span>Emekli</span>; break;
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Specifications -->
+    <div class="it-specs-section">
+        <div class="it-specs-title">
+            <i class="bi bi-gear"></i>
+            <span>Teknik Özellikler</span>
+        </div>
+        
+        <div class="it-specs-grid">
+            <div class="it-spec-item">
+                <div class="it-spec-icon"><i class="bi bi-cpu"></i></div>
+                <div class="it-spec-content">
+                    <div class="it-spec-label">RAM Kapasitesi</div>
+                    <div class="it-spec-value">@Model.RamCapacity</div>
+                </div>
+            </div>
+            
+            <div class="it-spec-item">
+                <div class="it-spec-icon"><i class="bi bi-upc-scan"></i></div>
+                <div class="it-spec-content">
+                    <div class="it-spec-label">Seri Numarası</div>
+                    <div class="it-spec-value">@Model.SerialNumber</div>
+                </div>
+            </div>
+            
+            <div class="it-spec-item">
+                <div class="it-spec-icon"><i class="bi bi-router"></i></div>
+                <div class="it-spec-content">
+                    <div class="it-spec-label">MAC Adresi</div>
+                    <div class="it-spec-value">@Model.MacAddress</div>
+                </div>
+            </div>
+            
+            <div class="it-spec-item">
+                <div class="it-spec-icon"><i class="bi bi-bag-check"></i></div>
+                <div class="it-spec-content">
+                    <div class="it-spec-label">Çanta Durumu</div>
+                    <div class="it-spec-value">@(Model.HasBag ? "Var ✓" : "Yok")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

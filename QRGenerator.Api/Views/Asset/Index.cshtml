@@ -1,0 +1,277 @@
+@model List<QRGenerator.Api.Models.BaseAsset>
+@{
+    ViewData["Title"] = "QR Galerisi";
+}
+
+<style>
+    .gallery-container {
+        padding: 2rem 0;
+    }
+
+    .gallery-header {
+        margin-bottom: 2rem;
+    }
+
+    .gallery-header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--midnight-blue);
+        margin-bottom: 0.5rem;
+    }
+
+    .gallery-header p {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+     .asset-card {
+        background: white;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid rgba(0,0,0,0.05);
+        position: relative;
+    }
+
+    .asset-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .asset-card:hover::before {
+        transform: scaleX(1);
+    }
+
+     .asset-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.25);
+        text-decoration: none;
+        color: inherit;
+        border-color: rgba(102, 126, 234, 0.3);
+    }
+
+    .asset-card-qr {
+        width: 100%;
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .asset-card-qr::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+        animation: rotate 20s linear infinite;
+    }
+
+    @@keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .asset-card-qr img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        transition: transform 0.3s ease;
+    }
+
+    .asset-card:hover .asset-card-qr img {
+        transform: scale(1.05);
+    }
+
+    .asset-card-info {
+        padding: 1.25rem;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .asset-card-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--midnight-blue);
+        margin-bottom: 0.5rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .asset-card-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 2rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .badge-it {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .badge-vehicle {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        color: white;
+    }
+
+    .badge-mobile {
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+        color: white;
+    }
+
+    .badge-facility {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #999;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+</style>
+
+<div class="gallery-container">
+    <div class="gallery-header">
+        <h1><i class="bi bi-grid-3x3-gap"></i> QR Galerisi</h1>
+        <p>Tüm varlıklarınızın QR kodlarına buradan erişebilirsiniz</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @foreach (var asset in Model)
+            {
+                var assetQrCodes = ViewBag.AssetQrCodes as Dictionary<int, string>;
+                var qrCodeBase64 = assetQrCodes != null && assetQrCodes.ContainsKey(asset.Id) 
+                    ? assetQrCodes[asset.Id] 
+                    : "";
+
+                <div class="col">
+                     <a href="#"
+                        class="asset-card"
+                        data-bs-toggle="modal"
+                        data-bs-target="#qrModal"
+                        data-qr="@qrCodeBase64"
+                        data-name="@asset.Name"
+                        data-link="@Url.Action("Details","Asset", new { id = asset.Id })">
+                         <div class="asset-card-qr">
+                             <img src="@qrCodeBase64" alt="QR Code for @asset.Name">
+                         </div>
+                         <div class="asset-card-info">
+                             <div class="asset-card-name">@asset.Name</div>
+                             <div>
+                                 @if (asset is ITAsset)
+                                 {
+                                     <span class="asset-card-badge badge-it">
+                                         <i class="bi bi-laptop"></i> IT Ekipmanı
+                                     </span>
+                                 }
+                                 else if (asset is VehicleAsset)
+                                 {
+                                     <span class="asset-card-badge badge-vehicle">
+                                         <i class="bi bi-car-front"></i> Araç
+                                     </span>
+                                 }
+                                 else if (asset is MobileAsset)
+                                 {
+                                     <span class="asset-card-badge badge-mobile">
+                                         <i class="bi bi-phone"></i> Mobil Cihaz
+                                     </span>
+                                 }
+                                 else if (asset is FacilityAsset)
+                                 {
+                                     <span class="asset-card-badge badge-facility">
+                                         <i class="bi bi-building"></i> Tesis
+                                     </span>
+                                 }
+                             </div>
+                         </div>
+                     </a>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h3>Henüz varlık eklenmemiş</h3>
+            <p>Yeni varlık eklemek için yukarıdaki menüyü kullanın</p>
+        </div>
+    }
+</div>
+
+<!-- QR Modal -->
+<div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content p-3">
+      <div class="modal-header border-0 pb-1">
+        <h5 class="modal-title" id="qrModalLabel"><i class="bi bi-qr-code"></i> QR Kod</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="qrModalImg" src="" alt="QR Code" class="img-fluid mb-3" style="max-width: 260px;">
+        <div class="text-muted small" id="qrModalText">Detayları görmek için telefonu okutun</div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <a id="qrModalLink" class="btn btn-outline-primary w-100" target="_blank">
+            <i class="bi bi-box-arrow-up-right"></i> Detay sayfasını aç
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+    <script>
+        const qrModal = document.getElementById('qrModal');
+        qrModal?.addEventListener('show.bs.modal', event => {
+            const trigger = event.relatedTarget;
+            if (!trigger) return;
+            const img = document.getElementById('qrModalImg');
+            const link = document.getElementById('qrModalLink');
+            const text = document.getElementById('qrModalText');
+            const qrSrc = trigger.getAttribute('data-qr') || '';
+            const name = trigger.getAttribute('data-name') || '';
+            const href = trigger.getAttribute('data-link') || '#';
+            if (img) img.src = qrSrc;
+            if (link) link.href = href;
+            if (text) text.textContent = name ? `${name} • Detayları görmek için telefonu okutun` : "Detayları görmek için telefonu okutun";
+        });
+    </script>
+}
